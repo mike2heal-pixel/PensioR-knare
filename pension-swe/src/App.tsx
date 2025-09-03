@@ -53,28 +53,28 @@ function App() {
   }
 
   return (
-    <div className="card">
+    <div className="card" role="main" aria-label="Swedish Pension Estimator">
       <h1>Swedish Pension Estimator</h1>
-      <p>Enter your details to estimate your future monthly pension. This is a simplified model and not official advice.</p>
+      <p>Estimate your future monthly pension. This is a simplified model and not official advice.</p>
 
-      <section>
-        <h2>Personal</h2>
+      <section aria-labelledby="personal-heading">
+        <h2 id="personal-heading">Personal</h2>
         <div className="row">
-          <label>Current age</label>
-          <input type="number" value={currentAge} onChange={e => setCurrentAge(Number(e.target.value))} />
+          <label htmlFor="currentAge">Current age</label>
+          <input id="currentAge" type="number" inputMode="numeric" value={currentAge} onChange={e => setCurrentAge(Number(e.target.value))} />
         </div>
         <div className="row">
-          <label>Start working age</label>
-          <input type="number" value={startWorkingAge} onChange={e => setStartWorkingAge(Number(e.target.value))} />
+          <label htmlFor="startAge">Start working age</label>
+          <input id="startAge" type="number" inputMode="numeric" value={startWorkingAge} onChange={e => setStartWorkingAge(Number(e.target.value))} />
         </div>
         <div className="row">
-          <label>Planned retirement age</label>
-          <input type="number" value={retirementAge} onChange={e => setRetirementAge(Number(e.target.value))} />
+          <label htmlFor="retireAge">Planned retirement age</label>
+          <input id="retireAge" type="number" inputMode="numeric" value={retirementAge} onChange={e => setRetirementAge(Number(e.target.value))} />
         </div>
       </section>
 
-      <section>
-        <h2>Jobs and salaries (annual, before tax)</h2>
+      <section aria-labelledby="jobs-heading">
+        <h2 id="jobs-heading">Jobs and salaries (annual, before tax)</h2>
         {jobs.map((job, idx) => (
           <div key={idx} className="row">
             <input
@@ -90,34 +90,34 @@ function App() {
               onChange={e => updateJob(idx, { annualSalaryBeforeTax: Number(e.target.value) })}
               placeholder="Annual salary (SEK)"
             />
-            <button onClick={() => removeJob(idx)} disabled={jobs.length === 1}>
+            <button aria-label={`Remove ${job.name}`} onClick={() => removeJob(idx)} disabled={jobs.length === 1}>
               Remove
             </button>
           </div>
         ))}
-        <button onClick={addJob}>Add job</button>
+        <button onClick={addJob} aria-label="Add job">Add job</button>
       </section>
 
-      <section>
-        <h2>Assumptions</h2>
+      <section aria-labelledby="assumptions-heading">
+        <h2 id="assumptions-heading">Assumptions</h2>
         <div className="row">
-          <label>Real wage growth (%/yr)</label>
-          <input type="number" value={realWageGrowthPct} onChange={e => setRealWageGrowthPct(Number(e.target.value))} />
+          <label htmlFor="wageGrowth">Real wage growth (%/yr)</label>
+          <input id="wageGrowth" type="number" inputMode="numeric" value={realWageGrowthPct} onChange={e => setRealWageGrowthPct(Number(e.target.value))} />
         </div>
         <div className="row">
-          <label>Premium pension real return (%/yr)</label>
-          <input type="number" value={premiumReturnPct} onChange={e => setPremiumReturnPct(Number(e.target.value))} />
+          <label htmlFor="premReturn">Premium pension real return (%/yr)</label>
+          <input id="premReturn" type="number" inputMode="numeric" value={premiumReturnPct} onChange={e => setPremiumReturnPct(Number(e.target.value))} />
         </div>
       </section>
 
       <div className="row">
-        <button onClick={handleCompute} disabled={!inputsValid}>Compute projection</button>
+        <button onClick={handleCompute} disabled={!inputsValid} aria-disabled={!inputsValid}>Compute projection</button>
         {!inputsValid && <span style={{ color: 'tomato' }}>Check your inputs.</span>}
       </div>
 
       {result && (
-        <section>
-          <h2>Results</h2>
+        <section aria-labelledby="results-heading">
+          <h2 id="results-heading">Results</h2>
           <ul>
             <li>Years worked (so far): {result.yearsWorked}</li>
             <li>Years until retirement: {result.yearsUntilRetirement}</li>

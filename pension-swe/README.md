@@ -11,6 +11,22 @@ npm run dev
 
 Then open the printed local URL in your browser.
 
+## Deploy to GitHub Pages
+
+This project can auto-deploy via GitHub Actions to Pages. Steps:
+
+1) Create a GitHub repository and push this project.
+2) Ensure Pages is enabled: Settings → Pages → Build and deployment → GitHub Actions.
+3) The included workflow at `.github/workflows/deploy.yml` builds the site and deploys `dist/`.
+
+The Vite `base` is set from `BASE_PATH`. The workflow sets:
+
+```
+BASE_PATH=/<repo-name>/
+```
+
+so assets resolve correctly at `https://<user>.github.io/<repo-name>/`.
+
 ## Inputs
 - Current age
 - Start working age
